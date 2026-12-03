@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.env
+.env.*
+!.env.example
+.next/
+out/
+public/assets/
+public/credits/

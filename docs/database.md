@@ -1,0 +1,7 @@
+# Data architecture and fan predictions
+
+The production-facing fan guide ships a read-only editorial catalog as ES modules. An immutable title ID joins watch-tracking records to the catalog. Characters link to their appearances, and typed relationships connect title records with an editorial explanation. Visitors can browse without registering. Personal progress, planner preferences and quiz scores belong to the browser profile that created them.
+
+The fan prediction page stores one record at `incursion-atlas:prediction:v1` on the site's origin. Its fields are `team` (avengers, four, mutants) and `edge` (science, power, allies). Every read and save validates these choices against the same fixed list. Picking a new option replaces the prior value. Remove pick deletes only this record. In restricted storage the current page keeps a session copy and reports the limitation. Sharing is an explicit visitor action. The link opens the question, while the visitor's prediction travels in the share text. No server collects votes or calculates public vote totals.
+
+A Supabase organization and existing unrelated projects were visible. A dedicated deployment requires an explicit organization selection before the provider can quote its cost. None of those projects were changed. This version has zero database service calls, credentials, database costs or SQL migrations. A future shared poll would require provisioned storage, write-rate controls, unique ballots, aggregate-only public responses and a tested retention policy before it could display community totals.

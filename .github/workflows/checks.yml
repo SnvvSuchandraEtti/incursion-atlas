@@ -1,0 +1,27 @@
+name: Site checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Check application syntax
+        run: find src scripts -type f -name '*.mjs' -exec node --check {} \;
+      - name: Test the catalogue, countdown and core interactions
+        run: node --test
+      - name: Build the production website
+        run: npm run build
+      - name: Confirm the public page is in the build
+        run: test -s out/index.html
