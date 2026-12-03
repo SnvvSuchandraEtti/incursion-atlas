@@ -3,13 +3,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createForge } from '../lib/games/forge.mjs';
 import { createMemory, reveal, conceal } from '../lib/games/memory.mjs';
+import {DoomGame,ThorGame,IronGame,HeroArt} from './ArcLessons.jsx';
 import './arcade.css';
 
 const players = [
-  { name: 'Iron Man', mark: 'Reactor', color: '#ffc478' },
-  { name: 'Thor', mark: 'Hammer', color: '#94d2fa' },
-  { name: 'Captain America', mark: 'Shield', color: '#a5baff' },
-  { name: 'Black Panther', mark: 'Panther', color: '#c3a8ef' }
+ {name:'Doctor Doom',mark:'Doom',color:'#8afab1',game:'Latveria Lockdown',genre:'Switch puzzle'},
+ {name:'Thor',mark:'Hammer',color:'#9ad9ff',game:'Bifrost Relay',genre:'Rune memory'},
+ {name:'Iron Man',mark:'Reactor',color:'#ffb968',game:'Stark Flight',genre:'Lane strategy'},
+ {name:'Captain America',mark:'Shield',color:'#a5baff',game:'Infinity Forge',genre:'2048 puzzle'},
+ {name:'Black Panther',mark:'Panther',color:'#d3afff',game:'Hero Recall',genre:'Matching cards'},
 ];
 const directions = ['Up','Right','Down','Left'];
 const arrows = ['↑','→','↓','←'];
@@ -173,26 +175,20 @@ function Match({ active, player }) {
 }
 
 export default function Arcade() {
-  const [game,setGame] = useState('forge');
-  const [pilot,setPilot] = useState(0);
-  useEffect(() => {
-    const index = players.findIndex(p=>p.name === load('hero'));
-    if (index >= 0) setPilot(index);
-  }, []);
-  const player = players[pilot];
-  return <div className="arcade" style={{'--arc-accent':player.color}}>
-    <header className="arc-intro"><h1>Avengers arcade</h1><p>Pick a hero and play a quick round. Personal bests stay on this device.</p></header>
-    <fieldset className="arc-avatars"><legend>Your hero</legend><div>{players.map((p,i)=><label key={p.name} className={pilot===i?'arc-selected':''}>
-      <input type="radio" name="arc-hero" value={p.name} checked={pilot===i} onChange={()=>{setPilot(i);save('hero',p.name);}}/>
-      <Mark type={p.mark}/><span>{p.name}</span></label>)}</div></fieldset>
-    <div className="arc-tabs" role="group" aria-label="Choose game">
-      <button type="button" aria-pressed={game==='forge'} onClick={()=>setGame('forge')}>Infinity Forge</button>
-      <button type="button" aria-pressed={game==='match'} onClick={()=>setGame('match')}>Hero Recall</button>
-    </div>
-    <Forge active={game==='forge'} player={player}/><Match active={game==='match'} player={player}/>
-    <details className="arc-credits"><summary>Game credits</summary>
-      <p>Infinity Forge runs the original 2048 engine by Gabriele Cirulli. Hero Recall adapts Tania Rascia’s Memory. Both projects use the MIT license. Hero emblems are original fan illustrations.</p>
-      <div><a href="/game-licenses/2048-MIT.txt">2048 license</a><a href="/game-licenses/memory-MIT.txt">Memory license</a></div>
-    </details>
-  </div>;
+ const [pilot,setPilot]=useState(0);
+ useEffect(()=>{const index=players.findIndex(p=>p.name===load('hero'));if(index>=0)setPilot(index);},[]);
+ const player=players[pilot];
+ const games=[<DoomGame key="doom"/>,<ThorGame key="thor"/>,<IronGame key="iron"/>,<Forge active player={players[3]} key="forge"/>,<Match active player={players[4]} key="match"/>];
+ return <div className="arcade ac-arcade" style={{'--arc-accent':player.color}}>
+  <header className="arc-intro"><p className="ac-eyebrow">LATVERIA / GAME DIVISION</p><h1>Doom’s Arcade</h1><p>Pick a character. Each one opens a different game, with its own emblem, artwork, and device best.</p></header>
+  <fieldset className="ac-roster"><legend>Choose your character</legend><div>{players.map((p,i)=><label key={p.name} className={pilot===i?'ac-picked':''} style={{'--pilot-color':p.color}}>
+   <input type="radio" name="arc-hero" value={p.name} checked={pilot===i} onChange={()=>{setPilot(i);save('hero',p.name);}} aria-label={p.name+' — '+p.game}/>
+   <HeroArt kind={p.mark}/><span className="ac-roster-copy"><strong>{p.name}</strong><b>{p.game}</b><small>{p.genre}</small></span>
+  </label>)}</div></fieldset>
+  <div className="ac-current" aria-live="polite"><span>NOW PLAYING</span> <strong>{player.game}</strong></div>
+  {games[pilot]}
+  <details className="arc-credits"><summary>Game and artwork credits</summary>
+   <p>Latveria Lockdown, Bifrost Relay, Stark Flight and the character art were created for this independent fan project. Infinity Forge uses Gabriele Cirulli’s 2048 engine; Hero Recall adapts Tania Rascia’s Memory. Both original projects are MIT licensed.</p>
+   <div><a href="/game-licenses/2048-MIT.txt">2048 license</a><a href="/game-licenses/memory-MIT.txt">Memory license</a></div>
+  </details></div>;
 }

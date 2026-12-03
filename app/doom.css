@@ -1,0 +1,49 @@
+/* Latveria palette. The Arcade keeps distinct character accent colours. */
+:root{--doom-bg:#050907;--doom-deep:#080e0b;--doom-panel:#0e1b13;--doom-line:#2c4937;--doom-green:#a3efb2;--doom-pale:#e4f1e6;--doom-muted:#b2c6b7;--base:var(--doom-bg);--edge:var(--doom-line);--paper:var(--doom-pale);--muted:var(--doom-muted);--lime:var(--doom-green);--gold:var(--doom-green);--gold-muted:#85c799;--rd-stroke:var(--doom-line);--rq-line:var(--doom-line);--rq-gold:var(--doom-green);--rq-aqua:#a1e7b7;--rq-muted:var(--doom-muted)}
+body{background:radial-gradient(ellipse at 50% 0%,#131d16,var(--doom-bg) 45rem);color:var(--doom-pale)}
+.ready-mast,.ready-foot,.rq-jumps{background:#080e0b;border-color:var(--doom-line)}
+.ready-nav.expanded,.ready-progress,.ready-menu,.rd-country select{background:#102017;border-color:var(--doom-line)}
+.ready-brand.doom-brand{display:inline-flex;gap:11px;align-items:center;text-decoration:none}
+.doom-brand img{display:block;width:clamp(88px,10.5vw,154px);height:auto;max-width:none}
+.doom-brand>span{color:var(--doom-pale);display:grid;align-content:center;border-left:1px solid var(--doom-line);padding-left:10px}
+.doom-brand strong{font:700 .9rem/1 var(--display);letter-spacing:.09em;color:#cef5d8}
+.doom-brand small{font:.53rem/1.1 var(--mono);color:var(--doom-muted);letter-spacing:.11em}
+.doom-hero{background:#050a07;border-bottom:1px solid var(--doom-line);min-height:clamp(440px,48vw,690px);display:grid;align-items:center}
+.doom-hero .rd-hero-art{object-position:67% center;opacity:.8}
+.doom-hero:after{background:linear-gradient(90deg,#030704 0%,#050c07ee 29%,#08160e50 62%,#03080425 100%),linear-gradient(0deg,#060c08 0%,transparent 36%)}
+.doom-hero .rd-intro{padding-block:clamp(36px,6vw,84px)}
+.doom-hero .rd-kicker{color:#b9f6c6}
+.doom-hero h1.doom-title{margin:13px 0 15px;width:min(100%,490px);font-size:1rem;line-height:1.1}
+.doom-title img{display:block;max-width:100%;width:100%;height:auto}
+.doom-hero h1.doom-title em{font:700 clamp(.92rem,2vw,1.55rem)/1 var(--mono);display:block;letter-spacing:.27em;color:#c4f7cd;margin:7px 0 0 8px}
+.doom-hero .rd-intro>p:not(.rd-kicker){color:var(--doom-pale)}
+.doom-hero .rq-orbit{opacity:.46;right:9%}
+.doom-hero .rq-orbit i{border-color:#a3efb2ad;box-shadow:0 0 24px #73f9a324,inset 0 0 15px #72e18e20}
+.doom-hero .rq-orbit b{background:#9affbd;box-shadow:0 0 12px 1px #58fa91}
+.rd-gold{color:#082313;background:var(--doom-green);border-color:#b2f6c1}
+.rd-outline,.rq-motion-toggle{background:#0c1b12ed;border-color:#4b7056;color:var(--doom-pale)}
+.rd-cinema,.rd-screen{background:#0c1710;border-color:var(--doom-line)}
+.rq-panel{background:linear-gradient(145deg,#14271a,#0a150e 68%);border-color:var(--doom-line)}
+.rq-jumps a,.rq-node,.rq-lanes button,.rq-legend button,.rq-day-control button,.rq-plan-inputs select,.rq-plan-inputs input{background:#102016;border-color:#34523b;color:#dfede3}
+.rq-node{border-left-color:var(--rq-priority)}
+.rq-node:hover,.rq-node[aria-pressed=true]{background:#1b3222;border-color:var(--rq-priority)}
+.rq-lanes button[aria-pressed=true],.rq-legend button[aria-pressed=true]{border-color:#a4ecb3;color:#baf5c6;background:#21392a}
+.rq-stats>span,.rq-detail,.rq-days>li,.rq-chapters li{background:#0a150d}
+.rq-provider{background:linear-gradient(115deg,#163124,#102219)}
+.rq-chapters li{border-top-color:#749d7c}
+.rd-arc{background:radial-gradient(ellipse at 20% 70%,#1a3b28,#0d1c12 61%);border-color:#42694e}
+.rd-reactor:before,.rd-reactor:after{border-color:#82bc92}
+.rd-projector .nx-play-icon{color:#0b2313}
+.nx-explore,.nx-dialog{--nx-base:#0a140e;--nx-panel:#102017;--nx-recess:#0a160e;--nx-line:#2f4a38;--nx-ink:var(--doom-pale);--nx-muted:var(--doom-muted);--nx-acid:var(--doom-green)}
+.field-page{--f-paper:var(--doom-pale);--f-ink:#07120b;--f-panel:#102017;--f-line:var(--doom-line);--f-muted:var(--doom-muted);--f-lime:var(--doom-green)}
+@media(max-width:850px){.ready-bar{min-height:64px}.doom-brand>span{padding-left:7px}}
+@media(max-width:650px){
+ .doom-brand img{width:82px}.doom-brand strong{font-size:.68rem}.doom-brand small{font-size:.42rem}.doom-brand.doom-brand{gap:6px}
+ .doom-hero{min-height:0;align-items:start}.doom-hero .rd-intro{padding-top:clamp(116px,34vw,180px);padding-bottom:30px}
+ .doom-hero .rd-hero-art{height:66%;object-position:center 38%;opacity:1}
+ .doom-hero:after{background:linear-gradient(0deg,#050b07 15%,#050b07f5 35%,#060d0870 68%,transparent)}
+ .doom-hero h1.doom-title{width:min(93%,360px);margin-top:12px}
+ .doom-hero h1.doom-title em{margin-left:4px}
+ .doom-hero .rq-orbit{right:8%}
+}
+@media(max-width:355px){.doom-brand small{display:none}.doom-brand img{width:72px}}
