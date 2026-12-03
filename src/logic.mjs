@@ -30,7 +30,7 @@ function unitsForTitle(title) {
     title,
     episode: count > 1 ? i + 1 : null,
     minutes: actual ? title.episodeMinutes[i] : Math.floor(minutes / count) + Number(i < minutes % count),
-    estimated: count > 1 && !actual
+    estimated: count > 1 && (!actual || title.episodeRuntimesEstimated === true)
   }));
 }
 

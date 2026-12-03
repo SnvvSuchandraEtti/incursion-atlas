@@ -7,6 +7,7 @@ import '../src/explore.css';
 import '../src/field.css';
 import '../src/poll.css';
 import './ready.css';
+import './rewatch.css';
 import {siteName,siteUrl,description,pageMeta} from '../lib/site.mjs';
 export const metadata={metadataBase:new URL(siteUrl),...pageMeta(siteName,description,'/'),title:{default:siteName,template:'%s | '+siteName},icons:{icon:'/assets/ready-icon.svg'}};
 export const viewport={themeColor:'#0a1014'};

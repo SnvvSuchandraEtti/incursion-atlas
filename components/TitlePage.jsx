@@ -13,7 +13,7 @@ export default function TitlePage({title:t}) {
   const on=useSyncExternalStore(subscribeWatch,()=>{refreshWatch();return watchedTitles.has(t.id);},()=>false);
   const [message,setMessage]=useState('');
   const m=mediaLinks(t);
-  const facts=[['Year',t.year],['Runtime',timeLabel(t.minutes)],['Format',t.type],['Watch priority',t.priority]];
+  const facts=[['Year',t.year],['Runtime',t.minutes==null?'Unavailable':(t.runtimeEstimated?'Approx. ':'')+timeLabel(t.minutes)],['Format',t.type],['Watch priority',t.priority]];
   if(t.episodes)facts.push(['Episodes',t.episodes]);
   function toggle(){
     const saved=toggleWatch(t.id);
@@ -34,7 +34,7 @@ export default function TitlePage({title:t}) {
     <div className="nx-file-grid"><section className="nx-file-block">
       <h2>Why it matters</h2><p>{t.why}</p>
       {t.characters?.length>0 && <><h2>Characters</h2><p>{t.characters.join(' · ')}</p></>}
-      {t.spoiler && <details className="nx-spoiler"><summary>Reveal story spoilers</summary><p>{t.spoiler}</p></details>}
+      {t.spoiler && !t.relatedAnchor && <details className="nx-spoiler"><summary>Reveal story spoilers</summary><p>{t.spoiler}</p></details>}
       {t.connections?.length>0 && <><h2>Connected titles</h2><ul className="nx-linked">{t.connections.map(c=><li key={c.id}><a href={fileHref(c.id)}>{names.get(c.id)||c.id}</a><span>{c.reason}</span></li>)}</ul></>}
     </section><aside className="nx-file-block">
       <h2>Where to watch in India</h2>

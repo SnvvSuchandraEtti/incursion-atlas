@@ -1,0 +1,28 @@
+// Editorial additions: runtimes in minutes; per-episode estimates are marked separately.
+// Disney+ phase guide: https://www.disneyplus.com/explore/articles/marvel-movies-in-order
+// id, title, year, minutes (or estimated episode minutes), phase lane, anchor ID, original summary, connection, official page
+export const additions = [
+ ['incredible-hulk','The Incredible Hulk',2008,112,'p1','avengers','Bruce Banner is looking for a cure while the military closes in.','Bruce Banner later returns as a founding member of the Avengers.','movies/the-incredible-hulk'],
+ ['iron-man-2','Iron Man 2',2010,124,'p1','iron-man','Tony faces a rival who has recreated his reactor technology.','Continues Tony’s story and introduces Natasha Romanoff.','movies/iron-man-2'],
+ ['iron-man-3','Iron Man 3',2013,130,'p2','avengers','Tony struggles with the aftermath of the Battle of New York.','Tony’s experience in New York drives his crisis after the team’s first mission.','movies/iron-man-3'],
+ ['dark-world','Thor: The Dark World',2013,112,'p2','ragnarok','Thor and Loki confront the Dark Elves as the realms align.','Thor and Loki’s unfinished family business carries into Ragnarok.','movies/thor-the-dark-world'],
+ ['guardians','Guardians of the Galaxy',2014,121,'p2','infinity-war','A stolen orb forces five strangers into an unlikely alliance.','The team and the Power Stone both return for the fight against Thanos.','movies/guardians-of-the-galaxy'],
+ ['ant-man','Ant-Man',2015,117,'p2','quantumania','Scott Lang inherits a suit that can shrink its wearer.','Scott’s first mission lays the groundwork for his journey into the Quantum Realm.','movies/ant-man'],
+ ['guardians-2','Guardians of the Galaxy Vol. 2',2017,136,'p3','guardians','Peter Quill gets a chance to meet his father.','The Guardians’ first adventure is followed by a test of their bond as a crew.','movies/guardians-of-the-galaxy-vol-2'],
+ ['homecoming','Spider-Man: Homecoming',2017,133,'p3','far-from-home','Peter tries to prove himself while investigating the Vulture.','Peter’s first solo MCU story precedes his trip in Far From Home.','movies/spider-man-homecoming'],
+ ['ant-man-wasp','Ant-Man and the Wasp',2018,118,'p3','endgame','Scott and Hope try to bring Janet home from the Quantum Realm.','What happens to Scott in the Quantum Realm becomes central to Endgame.','movies/ant-man-and-the-wasp'],
+ ['captain-marvel','Captain Marvel',2019,123,'p3','the-marvels','Carol Danvers searches for the truth about her past.','The Marvels continues Carol’s story and reconnects her with Monica.','movies/captain-marvel'],
+ ['black-widow','Black Widow',2021,134,'p4','thunderbolts','Natasha revisits the family she knew before joining the Avengers.','Yelena’s introduction provides context for her role in Thunderbolts.','movies/black-widow'],
+ ['eternals','Eternals',2021,156,'p4','brave-new-world','Ancient protectors reunite when a new threat resurfaces.','The Celestial remains are a point of international conflict in Brave New World.','movies/eternals'],
+ ['hawkeye','Hawkeye',2021,[47,51,44,41,45,62],'p4','black-widow','Clint Barton and Kate Bishop run into trouble in New York at Christmas.','Yelena’s encounter with Clint follows the events of Black Widow.','tv-shows/hawkeye/1'],
+ ['moon-knight','Moon Knight',2022,[48,53,53,51,50,44],'p4','multiverse-of-madness','Steven Grant discovers a second life with ties to Egyptian gods.','Both stories explore supernatural corners of the MCU; this is an editorial pairing.','tv-shows/moon-knight/1'],
+ ['ms-marvel','Ms. Marvel',2022,[49,49,47,47,41,50],'p4','the-marvels','Marvel superfan Kamala Khan discovers powers of her own.','Kamala joins Carol and Monica in The Marvels.','tv-shows/ms-marvel/1'],
+ ['love-and-thunder','Thor: Love and Thunder',2022,119,'p4','ragnarok','Thor teams up with old allies when Gorr targets the gods.','Continues Thor’s story after his search for a new home for Asgard.','movies/thor-love-and-thunder'],
+ ['she-hulk','She-Hulk: Attorney at Law',2022,[37,31,35,36,31,31,33,36,35],'p4','incredible-hulk','Lawyer Jennifer Walters balances a legal career with unexpected powers.','Bruce Banner and Emil Blonsky both have ties to the earlier Hulk film.','tv-shows/she-hulk-attorney-at-law/1'],
+ ['guardians-3','Guardians of the Galaxy Vol. 3',2023,150,'p5','guardians-2','The Guardians rally to save Rocket and confront his past.','This closes the trilogy that began with the original Guardians crew.','movies/guardians-of-the-galaxy-vol-3'],
+ ['secret-invasion','Secret Invasion',2023,[55,54,44,39,38,37],'p5','captain-marvel','Nick Fury investigates a conspiracy involving shapeshifting Skrulls.','Nick Fury first encountered Skrulls in Captain Marvel.','tv-shows/secret-invasion/1'],
+ ['echo','Echo',2024,[50,39,40,37,36],'p5','hawkeye','Maya Lopez returns home and faces the consequences of her years in New York.','Maya and Wilson Fisk previously crossed paths in Hawkeye.','tv-shows/echo/1'],
+ ['agatha','Agatha All Along',2024,[42,44,40,42,29,50,37,49,41],'p5','wandavision','Agatha gathers a coven to seek the Witches’ Road.','Agatha’s story picks up after her confrontation with Wanda in Westview.','tv-shows/agatha-all-along/1'],
+ ['ironheart','Ironheart',2025,[48,44,55,42,42,49],'p5','wakanda-forever','Riri Williams returns to Chicago and faces a conflict between technology and magic.','Riri built her first suit on screen in Wakanda Forever.','tv-shows/ironheart/1'],
+ ['wonder-man','Wonder Man',2026,null,'p6','iron-man-3','Actor Simon Williams pursues a role in a superhero movie.','Trevor Slattery returns after his appearances in the Iron Man and Shang-Chi stories.','tv-shows/wonder-man/1'],
+];

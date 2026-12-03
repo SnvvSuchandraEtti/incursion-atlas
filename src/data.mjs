@@ -1,3 +1,4 @@
+import {additions} from './roadmap-extra.mjs';
 // The original viewing guide is curated. Priorities and connections are editorial.
 export const checkedOn = '2026-12-01';
 export const releaseSources = {
@@ -95,6 +96,17 @@ export const titles = [
     'On a retro-futuristic Earth, a family of explorers must respond to a cosmic visitor.', 'Start here for the Fantastic Four who join Doomsday, including their world and family dynamics.', 'Sue and Reed’s son Franklin becomes central to the encounter with Galactus.', movie('the-fantastic-four-first-steps'))
 ];
 
+// Extra entries extend the watchlist without changing any existing saved IDs.
+for (const [id,name,year,runtime,lane,anchor,summary,reason,source] of additions) {
+  const base = film(id,name,year,Array.isArray(runtime)?runtime.reduce((a,b)=>a+b,0):runtime,mcu,context,[],
+    summary,reason,'This entry keeps plot outcomes unlisted.','https://www.marvel.com/'+source);
+  if (Array.isArray(runtime) || id==='wonder-man') Object.assign(base,{type:'Series',episodes:Array.isArray(runtime)?runtime.length:0,runtimeEstimated:true});
+  // Keep estimated episode lengths consistent across both planners and label them as estimates.
+  Object.assign(base,{lane,releaseOrder:1,relatedAnchor:anchor});
+  if (Array.isArray(runtime)) Object.assign(base,{episodeMinutes:runtime,episodeRuntimesEstimated:true});
+  titles.push(base);
+}
+
 // Undirected relationships. Each edge has a sentence explaining its meaning.
 // A comparison is explicitly labelled as an editorial association.
 const relationships = [
@@ -146,6 +158,7 @@ const relationships = [
   ['thunderbolts','first-steps','A spacecraft bearing a familiar insignia links these films.']
 ];
 const index = new Map(titles.map(title => [title.id, title]));
+for(const [id,,,,,anchor,,reason] of additions) relationships.push([id,anchor,reason]);
 for (const [left, right, reason] of relationships) {
   index.get(left).connections.push({ id: right, reason });
   index.get(right).connections.push({ id: left, reason });

@@ -4,7 +4,7 @@ import {titles,quiz,news,videos} from '../src/data.mjs';
 import {regions,timeLeft} from '../src/settings.mjs';
 test('catalog ids, links, runtimes, sources and quiz answers',()=>{
  const ids=new Set(titles.map(t=>t.id));assert.equal(ids.size,titles.length);
- for(const t of titles){assert.ok(t.minutes>0);assert.equal(new URL(t.source).protocol,'https:');assert.ok(t.connections.length);for(const c of t.connections)assert.ok(ids.has(c.id)&&c.reason);}
+ for(const t of titles){assert.ok(t.minutes>0||t.minutes===null);assert.equal(new URL(t.source).protocol,'https:');assert.ok(t.connections.length);for(const c of t.connections)assert.ok(ids.has(c.id)&&c.reason);}
  for(const q of quiz){assert.ok(q.options[q.answer]);assert.ok(q.explanation);}
  for(const x of [...news,...videos])assert.equal(new URL(x.url).protocol,'https:');
 });

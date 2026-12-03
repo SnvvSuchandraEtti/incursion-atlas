@@ -3,7 +3,7 @@ import Link from 'next/link';
 import {usePathname} from 'next/navigation';
 import {useEffect,useState} from 'react';
 import Brand from './Brand';
-const links=[['/','Overview'],['/guide/','Watch guide'],['/atlas/','Multiverse map'],['/arcade/','Arcade'],['/planner/','Planner']];
+const links=[['/','Home'],['/#roadmap','Watch roadmap'],['/planner/','Marathon planner'],['/guide/','All titles'],['/arcade/','Arcade']];
 export default function Nav(){
  const path=usePathname(),[open,setOpen]=useState(false);
  useEffect(()=>{setOpen(false);},[path]);
